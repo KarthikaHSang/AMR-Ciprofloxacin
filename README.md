@@ -119,8 +119,8 @@ Further methodological detail is provided in `investigations/phase2_discordant/P
 
 ## Key references and resources
 
-- Pöntinen et al. (2024). DOI: `10.1016/S2665-5247(23)00292-6`. PMID: 38219757.
-- Gladstone et al. (2021). DOI: `10.1016/S2665-5247(21)00031-8`. PMID: 35544167. PMCID: PMC7614948.
+- Pöntinen et al. (2024). DOI: `10.1016/S2666-5247(23)00292-6`. PMID: 38219757.
+- Gladstone et al. (2021). DOI: `10.1016/S2666-5247(21)00031-8`. PMID: 35544167. PMCID: PMC7614948.
 - *Escherichia coli* K-12 MG1655 reference genome: NCBI accession `NC_000913.3`.
 
 Consult the original publications and source databases for their data, methods, interpretation and applicable terms of use.

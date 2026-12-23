@@ -1,0 +1,12 @@
+metric,value,scope_or_notes
+original_records,16789,Raw BV-BRC export; original workspace; source export not included in release
+unique_genome_ids,11827,Unique Genome IDs in original raw BV-BRC export
+missing_phenotype_records,7351,Records with missing phenotype labels
+susceptible_records,6655,Raw BV-BRC record-level Susceptible count
+resistant_records,2635,Raw BV-BRC record-level Resistant count
+intermediate_records,148,Raw BV-BRC record-level Intermediate count
+exact_duplicate_rows,305,Overlapping quality-control indicator; not mutually exclusive with other indicators
+conflicting_genomes,28,Overlapping quality-control indicator: 18 R/S; 6 I/R; 4 I/S
+retained_records,16302,Records retained after Script 07 exclusions
+excluded_records,487,483 records associated with PMID 36165686 plus 4 ST-style records without PubMed IDs
+excluded_only_genomes,137,Genome IDs appearing only in excluded records

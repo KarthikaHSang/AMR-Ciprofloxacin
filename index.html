@@ -5,79 +5,714 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Beyond QRDR | Evidence Explorer</title>
 <style>
+
 :root {
-  color-scheme:dark;
-  --bg:#090f1d;--panel:#111d30;--panel2:#17263c;
-  --line:#2a3c55;--text:#e6edf7;--muted:#9aabc1;
-  --cyan:#54d6e8;--blue:#398bc5;--amber:#e8ad55;
-  --red:#e17d83;--green:#70c7a0;
+  color-scheme: light;
+
+  --bg-page: #F2F7F6;
+  --bg-wash-a: rgba(116, 179, 174, 0.16);
+  --bg-wash-b: rgba(158, 90, 82, 0.08);
+
+  --panel-bg: rgba(255, 255, 255, 0.78);
+  --panel-solid: #FFFFFF;
+  --line: rgba(54, 110, 108, 0.20);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+
+  --ink: #1E282A;
+  --muted: #566669;
+
+  --resistant: #9E5A52;
+  --susceptible: #4E7A6E;
+  --na: #8E999B;
+
+  --accent: #548D88;
+  --accent-soft: rgba(84, 141, 136, 0.11);
+  --warning: #956B32;
+  --warning-bg: rgba(232, 173, 85, 0.13);
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font:14px/1.55 system-ui,-apple-system,sans-serif}
-header{padding:30px max(22px,calc((100vw - 1400px)/2));
-background:linear-gradient(115deg,#10263b,#101a2d 65%,#17243b);
-border-bottom:1px solid var(--line)}
-.eyebrow{color:var(--cyan);letter-spacing:2px;font-size:11px;font-weight:700}
-h1{font-size:clamp(26px,4vw,42px);margin:8px 0}
-h2{font-size:19px;margin:0 0 14px}
-h3{font-size:14px;margin:0 0 9px}
-p{margin:7px 0}
-.sub{color:var(--muted);max-width:850px}
-.banner{position:sticky;top:0;z-index:5;background:#302817;
-border-bottom:1px solid #765b2e;padding:10px 22px;color:#f4dca8;
-font-size:12px}
-main{max-width:1400px;margin:22px auto;padding:0 18px 90px}
-.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);
-gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);
-border-radius:12px;padding:18px;min-width:0}
-.full{grid-column:1/-1}
-.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-button,select{background:#0c1728;color:var(--text);border:1px solid #405570;
-border-radius:7px;padding:8px 11px;cursor:pointer}
-button:hover,select:hover{border-color:var(--cyan)}
-button.active{background:#164c64;border-color:var(--cyan)}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
-.kpi{background:var(--panel2);padding:12px;border-radius:8px}
-.kpi strong{display:block;font-size:23px;color:var(--cyan)}
-.kpi span{color:var(--muted);font-size:11px}
-.tablewrap{overflow:auto;max-width:100%}
-table{border-collapse:collapse;width:100%;font-size:12px}
-th,td{padding:9px 8px;border:1px solid var(--line);text-align:left;
-vertical-align:top}
-th{background:#192b42;color:#bcd0e5;position:sticky;top:0}
-tbody tr{cursor:pointer}
-tbody tr:hover{background:#1b3048}
-tbody tr.selected{outline:2px solid var(--cyan);outline-offset:-2px}
-.cell{min-width:100px;text-align:center}
-.detected{background:#164d68}
-.none{background:#173a32;color:#a9e4c4}
-.na{background:repeating-linear-gradient(135deg,#29364a,#29364a 6px,
-#3b4659 6px,#3b4659 12px);color:#e0e5ed;font-style:italic}
-.pill{display:inline-block;padding:3px 7px;border-radius:5px;
-font-size:11px;background:#263a52;color:#c9d9eb;margin:2px}
-.warn{color:#f1c477}
-.muted{color:var(--muted)}
-.detailrow{padding:9px 0;border-bottom:1px solid var(--line)}
-.detailrow:last-child{border:0}
-.detailrow strong{display:block;color:#a9c6dc;font-size:11px;
-text-transform:uppercase;letter-spacing:.6px}
-.auditbar{display:flex;height:22px;border-radius:6px;overflow:hidden;
-background:#26364b;margin:12px 0}
-.auditbar .kept{background:#278c79}
-.auditbar .excluded{background:#bd8050}
-.legend{display:flex;gap:15px;flex-wrap:wrap;color:var(--muted);
-font-size:11px;margin:10px 0}
-.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
-.note{background:#17283c;border-left:3px solid var(--cyan);
-padding:12px;margin-top:12px;color:#c5d5e6}
-.stgrid td{min-width:125px}
-.stgrid th:first-child{min-width:150px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#101b2b;
-border-top:1px solid var(--line);padding:9px 18px;text-align:center;
-color:#b7c7d9;font-size:11px;z-index:6}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(900px circle at 12% 0%, var(--bg-wash-a), transparent 55%),
+    radial-gradient(760px circle at 88% 10%, var(--bg-wash-b), transparent 52%),
+    var(--bg-page);
+  color: var(--ink);
+  font: 14px/1.55 system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+header {
+  padding: 30px max(22px, calc((100vw - 1400px) / 2));
+  background: linear-gradient(
+    115deg,
+    rgba(255,255,255,0.88),
+    rgba(235,246,244,0.82) 65%,
+    rgba(247,239,235,0.82)
+  );
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 5px 22px rgba(30,40,42,0.035);
+}
+
+.eyebrow {
+  color: var(--accent);
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(26px, 4vw, 42px);
+  margin: 8px 0;
+  color: var(--ink);
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+h3 {
+  font-size: 14px;
+  margin: 0 0 9px;
+  color: var(--ink);
+}
+
+p {
+  margin: 7px 0;
+}
+
+.sub {
+  color: var(--muted);
+  max-width: 850px;
+}
+
+.banner {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(250, 244, 231, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(149, 107, 50, 0.24);
+  padding: 10px 22px;
+  color: #72562D;
+  font-size: 12px;
+}
+
+main {
+  max-width: 1400px;
+  margin: 22px auto;
+  padding: 0 18px 90px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--line);
+  border-top-color: var(--glass-edge);
+  border-radius: 14px;
+  padding: 18px;
+  min-width: 0;
+  box-shadow: 0 8px 24px rgba(30,40,42,0.05);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(30,40,42,0.08);
+  border-color: rgba(54,110,108,0.30);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+button,
+select {
+  background: rgba(255,255,255,0.88);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+  cursor: pointer;
+  font: inherit;
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+button:hover,
+select:hover {
+  border-color: rgba(54,110,108,0.48);
+  background: #FFFFFF;
+}
+
+button.active {
+  background: rgba(84,141,136,0.15);
+  border-color: var(--accent);
+  color: #315F5B;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(84,141,136,0.25);
+  outline-offset: 2px;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin: 15px 0;
+}
+
+.kpi {
+  background: rgba(236,246,243,0.82);
+  border: 1px solid rgba(54,110,108,0.13);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.kpi strong {
+  display: block;
+  font-size: 23px;
+  color: var(--accent);
+}
+
+.kpi span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.tablewrap {
+  overflow: auto;
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+th,
+td {
+  padding: 9px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: rgba(232,242,239,0.96);
+  color: #405653;
+  position: sticky;
+  top: 0;
+}
+
+tbody tr {
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+tbody tr:hover {
+  background: rgba(116,179,174,0.10);
+}
+
+tbody tr.selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: rgba(84,141,136,0.09);
+}
+
+.cell {
+  min-width: 100px;
+  text-align: center;
+}
+
+.detected {
+  background: rgba(84,141,136,0.17);
+  color: #315F5B;
+}
+
+.none {
+  background: rgba(78,122,110,0.11);
+  color: var(--susceptible);
+}
+
+.na {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(142,153,155,0.12),
+    rgba(142,153,155,0.12) 6px,
+    rgba(142,153,155,0.22) 6px,
+    rgba(142,153,155,0.22) 12px
+  );
+  color: #626E70;
+  font-style: italic;
+}
+
+
+/* Heatmap matrix cells */
+#heatmap .heatmap-table {
+  border-collapse: separate;
+  border-spacing: 5px 4px;
+  min-width: 760px;
+}
+
+#heatmap .heatmap-table th {
+  text-align: center;
+  vertical-align: middle;
+  padding: 12px 9px;
+  background: rgba(232,242,239,0.96);
+}
+
+#heatmap .heatmap-table th:first-child,
+#heatmap .heatmap-table th:nth-child(2) {
+  text-align: left;
+}
+
+#heatmap .heatmap-table td.cell {
+  min-width: 92px;
+  padding: 13px 8px;
+  text-align: center;
+  vertical-align: middle;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+#heatmap .heatmap-table td.cell.detected {
+  background: rgba(158,90,82,0.17);
+  color: #87483F;
+  border-color: rgba(158,90,82,0.22);
+}
+
+#heatmap .heatmap-table td.cell.none {
+  background: rgba(78,122,110,0.13);
+  color: #426B5F;
+  border-color: rgba(78,122,110,0.20);
+}
+
+#heatmap .heatmap-table td.cell.na {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(142,153,155,0.10),
+    rgba(142,153,155,0.10) 6px,
+    rgba(142,153,155,0.22) 6px,
+    rgba(142,153,155,0.22) 12px
+  );
+  color: #626E70;
+  border-color: rgba(142,153,155,0.25);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#heatmap .heatmap-table td.cell .cell-count {
+  display: block;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+#heatmap .heatmap-table td.cell .cell-label {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+#heatmap .heatmap-table tbody tr.selected td {
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+#heatmap .heatmap-table tbody tr.selected td:first-child {
+  border-left: 2px solid var(--accent);
+}
+
+#heatmap .heatmap-table tbody tr.selected td:last-child {
+  border-right: 2px solid var(--accent);
+}
+
+/* Heatmap hover and keyboard interaction */
+#heatmap .heatmap-table tbody tr {
+  cursor: pointer;
+  transition: filter 150ms ease, outline-color 150ms ease;
+}
+
+#heatmap .heatmap-table tbody tr:hover td {
+  filter: brightness(0.96);
+}
+
+#heatmap .heatmap-table tbody tr:focus {
+  outline: none;
+}
+
+#heatmap .heatmap-table tbody tr:focus-visible td {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+#heatmap .heatmap-table tbody tr.selected td {
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #heatmap .heatmap-table tbody tr {
+    transition: none;
+  }
+}
+
+.pill {
+  display: inline-block;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  background: rgba(84,141,136,0.10);
+  border: 1px solid rgba(54,110,108,0.15);
+  color: #45645F;
+  margin: 2px;
+}
+
+.badge-r,
+.status-resistant {
+  color: var(--resistant);
+  border-color: rgba(158,90,82,0.35);
+  background: rgba(158,90,82,0.10);
+}
+
+.badge-s,
+.status-susceptible {
+  color: var(--susceptible);
+  border-color: rgba(78,122,110,0.35);
+  background: rgba(78,122,110,0.10);
+}
+
+.badge-na,
+.status-na {
+  color: var(--na);
+  border-color: rgba(142,153,155,0.40);
+  background: rgba(142,153,155,0.12);
+}
+
+.warn {
+  color: var(--warning);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Visual isolate evidence profile */
+.inspector-identity {
+  padding: 13px;
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(255,255,255,0.68);
+}
+
+.inspector-identity-top,
+.gene-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.inspector-kicker {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.phenotype-chip {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.inspector-meta {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 11px;
+  margin-top: 14px;
+}
+
+.inspector-meta div,
+.qrdr-profile > div {
+  min-width: 0;
+}
+
+.inspector-meta span,
+.qrdr-profile span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.inspector-meta strong {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.inspector-section-title {
+  margin: 15px 0 10px;
+}
+
+.gene-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+
+.gene-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.72);
+}
+
+.gene-card.gene-detected {
+  border-top: 3px solid var(--resistant);
+}
+
+.gene-card.gene-none {
+  border-top: 3px solid var(--susceptible);
+}
+
+.gene-card.gene-na {
+  border-top: 3px solid var(--na);
+  background: rgba(142,153,155,0.07);
+}
+
+.gene-card-top strong {
+  font-size: 14px;
+}
+
+.gene-state {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+.gene-card-count {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.gene-card p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.qrdr-profile {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+  margin: 14px 0;
+}
+
+.qrdr-profile > div {
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.qrdr-profile strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.evidence-details {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: rgba(255,255,255,0.55);
+}
+
+.evidence-details summary {
+  padding: 11px 12px;
+  color: #405653;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.evidence-details summary:focus-visible {
+  outline: 3px solid rgba(84,141,136,0.25);
+  outline-offset: 2px;
+}
+
+.evidence-details-content {
+  padding: 0 12px 10px;
+}
+
+@media(max-width:520px) {
+  .inspector-meta,
+  .gene-card-grid,
+  .qrdr-profile {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Existing detail rows retained for supporting evidence */
+.detailrow {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detailrow:last-child {
+  border: 0;
+}
+
+.detailrow strong {
+  display: block;
+  color: #59716D;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.auditbar {
+  display: flex;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(142,153,155,0.15);
+  margin: 12px 0;
+}
+
+.auditbar .kept {
+  background: #648F82;
+}
+
+.auditbar .excluded {
+  background: #B77C69;
+}
+
+.legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 10px 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+
+.note {
+  background: rgba(232,242,239,0.78);
+  border: 1px solid rgba(54,110,108,0.13);
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  padding: 12px;
+  margin-top: 12px;
+  color: #465956;
+}
+
+.stgrid td {
+  min-width: 125px;
+}
+
+.stgrid th:first-child {
+  min-width: 150px;
+}
+
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  padding: 9px 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+  z-index: 6;
+}
+
+@media(max-width:850px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full {
+    grid-column: auto;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -115,9 +750,9 @@ Select an isolate to inspect its evidence.</p>
 </select></label>
 </div>
 <div class="legend">
-<span><i class="dot" style="background:#247da2"></i>Substitutions detected</span>
-<span><i class="dot" style="background:#205443"></i>Complete; none detected</span>
-<span><i class="dot" style="background:#465064"></i>Not assessed</span>
+<span><i class="dot" style="background:#9E5A52"></i>Substitutions detected</span>
+<span><i class="dot" style="background:#4E7A6E"></i>Complete; none detected</span>
+<span><i class="dot" style="background:#8E999B"></i>Not assessed</span>
 </div>
 <div class="tablewrap" id="heatmap"></div>
 </section>
@@ -127,8 +762,43 @@ Select an isolate to inspect its evidence.</p>
 <p class="muted">Select an isolate from the matrix or ST73 comparison.</p>
 </aside>
 
+
+<section class="card full" id="variant-position-section">
+
+<h2>03 · Four-gene variant-position map</h2>
+
+<p class="muted">
+20-isolate pilot · Observed amino-acid substitutions across gyrA, gyrB,
+parC and parE. QRDR guides identify the positions examined in this analysis.
+Partial or not-assessed sequences must not be interpreted as having zero
+substitutions.
+</p>
+
+<div id="variant-position-map" style="width:100%; min-height:820px;"
+     role="img" aria-label="Four-panel map of amino-acid substitutions across four target proteins">
+</div>
+
+<div class="variation-explorer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:24px;">
+  <article class="card" style="min-width:0;">
+    <h3>Sequence completeness</h3>
+    <p class="muted">80 gene assessments across the 20-isolate pilot. Partial sequences are not assessed, not zero.</p>
+    <div id="sequence-completeness-chart" style="width:100%;min-height:300px;" role="img" aria-label="Sequence assessment status by gene"></div>
+  </article>
+  <article class="card" style="min-width:0;">
+    <h3>Recurrent amino-acid substitutions</h3>
+    <p class="muted">Substitutions observed in at least two unique isolates, separated by phenotype.</p>
+    <div id="recurrent-substitutions-chart" style="width:100%;min-height:520px;" role="img" aria-label="Unique isolate counts for recurrent substitutions by phenotype"></div>
+    <div id="recurrent-isolate-detail" class="note" style="margin-top:14px;" aria-live="polite">
+      Select a substitution above to inspect its matching pilot isolates.
+    </div>
+  </article>
+</div>
+
+
+</section>
+
 <section class="card full">
-<h2>03 · QRDR sensitivity comparison</h2>
+<h2>04 · QRDR sensitivity comparison</h2>
 <p class="muted">20-isolate pilot · resistant-labelled isolates only.</p>
 <div class="controls">
 <button id="original" class="active">Original labels</button>
@@ -139,7 +809,7 @@ Select an isolate to inspect its evidence.</p>
 </section>
 
 <section class="card full">
-<h2>04 · ST73 comparison</h2>
+<h2>05 · ST73 comparison</h2>
 <p class="muted">Four ST73 isolates · shared sequence features and
 phenotype differences. Select a column to inspect an isolate.</p>
 <div class="tablewrap" id="st73Grid"></div>
@@ -152,7 +822,7 @@ their phenotype labels differ.
 </section>
 
 <section class="card full">
-<h2>05 · Phenotype audit context</h2>
+<h2>06 · Phenotype audit context</h2>
 <p class="muted">Original BV-BRC export · record-level counts,
 not isolate-level genomic cohort counts.</p>
 <div id="audit"></div>
@@ -198,63 +868,166 @@ function geneCell(id,g){
  const v=geneVariants(id,g);
  return {kind:"detected",label:String(v.length),status:s,variants:v};
 }
-function selectIsolate(id){
+function selectIsolate(id, restoreFocus=false){
  selected=String(id);
  renderHeatmap();
  renderDetail();
  renderST73();
+
+ if(restoreFocus){
+  const row=[...$("heatmap").querySelectorAll("tbody tr")]
+   .find(tr=>tr.dataset.id===selected);
+  row?.focus();
+ }
 }
 function renderHeatmap(){
  const rows=[...D.isolates].sort((a,b)=>{
   if(a.phenotype!==b.phenotype) return a.phenotype==="resistant"?-1:1;
   return String(a.genome_id).localeCompare(String(b.genome_id),undefined,{numeric:true});
  });
+
  const cols=filter==="ALL"?genes:[filter];
- let h="<table><thead><tr><th>Genome ID</th><th>Phenotype</th>";
+ let h="<table class='heatmap-table'><thead><tr><th>Genome ID</th><th>Phenotype</th>";
+
  cols.forEach(g=>h+=`<th>${g}</th>`);
  h+="<th>QRDR substitutions</th></tr></thead><tbody>";
+
  rows.forEach(r=>{
   const id=String(r.genome_id);
-  h+=`<tr class="${selected===id?"selected":""}" data-id="${esc(id)}">
+  h+=`<tr class="${selected===id?"selected":""}" data-id="${esc(id)}"
+   tabindex="0" role="button"
+   aria-pressed="${selected===id}"
+   aria-label="Select isolate ${esc(id)}, phenotype ${esc(r.phenotype)}">
   <td>${esc(id)}</td><td>${esc(r.phenotype)}</td>`;
+
   cols.forEach(g=>{
    const c=geneCell(id,g);
-   h+=`<td class="cell ${c.kind}" title="${esc(c.status)}">${esc(c.label)}</td>`;
+   const names=(c.variants||[]).map(v=>v.substitution).join(", ");
+   let count="", label="";
+
+   if(c.kind==="detected"){
+    count=c.label;
+    label="variants";
+   } else if(c.kind==="none"){
+    count="0";
+    label="complete";
+   } else {
+    count="—";
+    label="not assessed";
+   }
+
+   const detail=names ? `; observed substitutions: ${names}` : "";
+   const tooltip=`${g}: ${c.status}${detail}`;
+   const accessible=`${g}: ${count} ${label}. ${c.status}${detail}`;
+
+   h+=`<td class="cell ${c.kind}" title="${esc(tooltip)}" aria-label="${esc(accessible)}">
+     <span class="cell-count">${esc(count)}</span>
+     <span class="cell-label">${esc(label)}</span>
+   </td>`;
   });
+
   h+=`<td>${esc(r.QRDR_substitutions)}</td></tr>`;
  });
+
  h+="</tbody></table>";
  $("heatmap").innerHTML=h;
- $("heatmap").querySelectorAll("tbody tr").forEach(tr=>
-  tr.addEventListener("click",()=>selectIsolate(tr.dataset.id)));
+ const heatmapRows=[...$("heatmap").querySelectorAll("tbody tr")];
+
+ heatmapRows.forEach((tr,index)=>{
+  tr.addEventListener("click",()=>selectIsolate(tr.dataset.id,true));
+
+  tr.addEventListener("keydown",event=>{
+   if(event.key==="ArrowDown" || event.key==="ArrowUp"){
+    event.preventDefault();
+    const direction=event.key==="ArrowDown"?1:-1;
+    const next=heatmapRows[index+direction];
+    next?.focus();
+   }
+
+   if(event.key==="Enter" || event.key===" "){
+    event.preventDefault();
+    selectIsolate(tr.dataset.id,true);
+   }
+  });
+ });
 }
 function renderDetail(){
- if(!selected){$("detail").innerHTML="<h2>02 · Isolate evidence</h2><p class='muted'>Select an isolate.</p>";return;}
+ if(!selected){
+  $("detail").innerHTML="<h2>02 · Isolate evidence</h2><p class='muted'>Select an isolate.</p>";
+  return;
+ }
+
  const id=selected;
  const r=D.isolates.find(x=>String(x.genome_id)===id);
  const p=D.provenance.find(x=>String(x.genome_id)===id);
  const m=D.mlst.find(x=>String(x.genome_id)===id);
  const st=D.st73.find(x=>String(x.genome_id)===id);
- const rows=[
- ["Phenotype label",r?.phenotype],
- ["Collection year",r?.collection_year],
- ["Country",r?.isolation_country],
- ["SRA accession",r?.sra_accession],
- ["Sequence type",m?.sequence_type||st?.sequence_type||"Not available"],
- ["QRDR substitutions",r?.QRDR_substitutions],
- ["QRDR present",r?.has_QRDR_substitution],
- ["parE assessment",r?.parE_assessment_status]
- ];
- let h=`<h2>02 · Isolate ${esc(id)}</h2>`;
- rows.forEach(([k,v])=>h+=`<div class="detailrow"><strong>${esc(k)}</strong>${esc(v||"Not available")}</div>`);
- h+="<h3 style='margin-top:15px'>Gene assessment</h3>";
+
+ const phenotype=String(r?.phenotype||"unknown").toLowerCase();
+ const phenotypeClass=phenotype==="resistant"
+  ?"status-resistant"
+  :phenotype==="susceptible"
+   ?"status-susceptible"
+   :"status-na";
+
+ let h=`<h2>02 · Isolate ${esc(id)}</h2>
+ <div class="inspector-identity">
+  <div class="inspector-identity-top">
+   <span class="inspector-kicker">SELECTED ISOLATE</span>
+   <span class="phenotype-chip ${phenotypeClass}">${esc(r?.phenotype||"Phenotype unavailable")}</span>
+  </div>
+  <div class="inspector-meta">
+   <div><span>Collection year</span><strong>${esc(r?.collection_year??"Not available")}</strong></div>
+   <div><span>Country</span><strong>${esc(r?.isolation_country??"Not available")}</strong></div>
+   <div><span>Sequence type</span><strong>${esc(m?.sequence_type||st?.sequence_type||"Not available")}</strong></div>
+   <div><span>SRA accession</span><strong>${esc(r?.sra_accession??"Not available")}</strong></div>
+  </div>
+ </div>
+ <h3 class="inspector-section-title">Four-gene assessment</h3>
+ <div class="gene-card-grid">`;
+
  genes.forEach(g=>{
   const c=geneCell(id,g);
   const names=(c.variants||[]).map(v=>v.substitution).join(", ");
-  h+=`<div class="detailrow"><strong>${g}</strong>${esc(c.status)}<br>${esc(names||c.label)}</div>`;
+  const stateLabel=c.kind==="detected"
+   ?"Substitutions detected"
+   :c.kind==="none"
+    ?"Complete · none detected"
+    :"Not assessed";
+  const explanation=c.kind==="detected"
+   ?names||"Substitution labels unavailable"
+   :c.kind==="none"
+    ?"No substitutions detected in the complete sequence."
+    :c.status.replaceAll("_"," ");
+
+  h+=`<div class="gene-card gene-${esc(c.kind)}">
+   <div class="gene-card-top">
+    <strong>${esc(g)}</strong>
+    <span class="gene-state">${esc(stateLabel)}</span>
+   </div>
+   <div class="gene-card-count">${esc(c.label)}</div>
+   <p>${esc(explanation)}</p>
+  </div>`;
  });
+
+ h+=`</div>
+ <div class="qrdr-profile">
+  <div>
+   <span class="inspector-kicker">QRDR EVIDENCE</span>
+   <strong>${esc(r?.QRDR_substitutions??"Not available")}</strong>
+   <span>Reported QRDR substitutions</span>
+  </div>
+  <div>
+   <span class="inspector-kicker">QRDR STATUS</span>
+   <strong>${esc(r?.has_QRDR_substitution??"Not available")}</strong>
+   <span>QRDR substitution present</span>
+  </div>
+ </div>`;
+
  if(p){
-  h+="<h3 style='margin-top:15px'>Phenotype provenance audit</h3>";
+  h+=`<details class="evidence-details">
+   <summary>Phenotype provenance audit</summary>
+   <div class="evidence-details-content">`;
   [
    ["BV-BRC",p.bvbrc_phenotype],
    ["BV-BRC numeric value",`${p.bvbrc_numeric_value||"—"} ${p.bvbrc_numeric_unit||""}`],
@@ -265,19 +1038,29 @@ function renderDetail(){
    ["Zone diameter",p.pontinen_2024_zone_diameter_mm?`${p.pontinen_2024_zone_diameter_mm} mm`:"—"],
    ["Breakpoint",p.pontinen_2024_breakpoint],
    ["Project status",p.project_phenotype_status]
-  ].forEach(([k,v])=>h+=`<div class="detailrow"><strong>${esc(k)}</strong>${esc(v||"—")}</div>`);
+  ].forEach(([k,v])=>{
+   h+=`<div class="detailrow"><strong>${esc(k)}</strong>${esc(v??"—")}</div>`;
+  });
+  h+="</div></details>";
  }else{
   h+="<div class='note'>This isolate is not included in the two-isolate external provenance audit. Its pilot phenotype is the BV-BRC label.</div>";
  }
+
  if(st){
-  h+=`<h3 style="margin-top:15px">ST73 evidence</h3>
-  <div class="detailrow"><strong>AMRFinderPlus</strong>${esc(st.amrfinderplus_hits)}</div>
-  <div class="detailrow"><strong>Porin profile</strong>${esc(st.porin_profile)}</div>
-  <div class="detailrow"><strong>Interpretation</strong>${esc(st.interpretation)}</div>`;
+  h+=`<details class="evidence-details">
+   <summary>ST73 supporting evidence</summary>
+   <div class="evidence-details-content">
+    <div class="detailrow"><strong>AMRFinderPlus</strong>${esc(st.amrfinderplus_hits)}</div>
+    <div class="detailrow"><strong>Porin profile</strong>${esc(st.porin_profile)}</div>
+    <div class="detailrow"><strong>Interpretation</strong>${esc(st.interpretation)}</div>
+   </div>
+  </details>`;
+
   if(String(st.amrfinderplus_hits).includes("qacEdelta1")){
    h+="<div class='note'>qacEdelta1 is reported among acquired-AMR hits in this isolate. Its presence does not establish ciprofloxacin resistance.</div>";
   }
  }
+
  $("detail").innerHTML=h;
 }
 function renderQRDR(){
@@ -343,10 +1126,299 @@ $("geneFilter").addEventListener("change",e=>{filter=e.target.value;renderHeatma
 $("original").addEventListener("click",()=>{mode="original";renderQRDR();});
 $("sensitivity").addEventListener("click",()=>{mode="sensitivity";renderQRDR();});
 
-renderHeatmap();
+const initialIsolate =
+  D.isolates.find(x => x.phenotype === "resistant") || D.isolates[0];
+
+if (initialIsolate) {
+  selectIsolate(initialIsolate.genome_id);
+} else {
+  renderHeatmap();
+  renderDetail();
+  renderST73();
+}
+
 renderQRDR();
-renderST73();
 renderAudit();
 </script>
+
+<script src="plotly-4.1.1.min.js"></script>
+<script>
+
+const mapElement = document.getElementById("variant-position-map");
+if (mapElement) {
+    Plotly.newPlot(                        "variant-position-map",                        [{"customdata":[["562.99091","resistant","S83L","S","L"],["562.99091","resistant","D87Y","D","Y"],["562.99091","resistant","D678E","D","E"],["562.99400","resistant","S83L","S","L"],["562.99400","resistant","D87N","D","N"],["562.99400","resistant","D678E","D","E"],["562.99400","resistant","A828S","A","S"],["562.99633","resistant","S83L","S","L"],["562.99633","resistant","D87N","D","N"],["562.99633","resistant","A828S","A","S"],["562.99680","resistant","D678E","D","E"],["562.99680","resistant","A828S","A","S"],["562.99801","resistant","S83L","S","L"],["562.99801","resistant","D87N","D","N"],["562.99801","resistant","D678E","D","E"],["562.99801","resistant","A828S","A","S"],["562.99936","resistant","S83L","S","L"],["562.99936","resistant","D87N","D","N"],["562.99936","resistant","A828S","A","S"],["562.100264","resistant","D678E","D","E"],["562.100264","resistant","A828S","A","S"],["562.100565","resistant","S83L","S","L"],["562.100565","resistant","A669T","A","T"],["562.100565","resistant","A828S","A","S"],["562.100632","resistant","S83L","S","L"],["562.100632","resistant","D87N","D","N"],["562.100632","resistant","A828S","A","S"],["562.100643","resistant","S83L","S","L"],["562.100643","resistant","D87N","D","N"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003ePhenotype: %{customdata[1]}\u003cbr\u003eGene: gyrA\u003cbr\u003eVariant: %{customdata[2]}\u003cbr\u003eReference residue: %{customdata[3]}\u003cbr\u003eAlternative residue: %{customdata[4]}\u003cbr\u003eReference position: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"resistant","marker":{"color":"#95645E","line":{"color":"#FFFFFF","width":0.8},"size":6,"symbol":"circle"},"mode":"markers","name":"Resistant","showlegend":true,"x":{"dtype":"i2","bdata":"UwBXAKYCUwBXAKYCPANTAFcAPAOmAjwDUwBXAKYCPANTAFcAPAOmAjwDUwCdAjwDUwBXADwDUwBXAA=="},"y":["R  562.99091","R  562.99091","R  562.99091","R  562.99400","R  562.99400","R  562.99400","R  562.99400","R  562.99633","R  562.99633","R  562.99633","R  562.99680","R  562.99680","R  562.99801","R  562.99801","R  562.99801","R  562.99801","R  562.99936","R  562.99936","R  562.99936","R  562.100264","R  562.100264","R  562.100565","R  562.100565","R  562.100565","R  562.100632","R  562.100632","R  562.100632","R  562.100643","R  562.100643"],"type":"scatter","xaxis":"x","yaxis":"y"},{"customdata":[["562.99195","susceptible","D678E","D","E"],["562.99195","susceptible","A828S","A","S"],["562.99387","susceptible","D678E","D","E"],["562.99387","susceptible","A828S","A","S"],["562.99490","susceptible","D678E","D","E"],["562.99736","susceptible","D678E","D","E"],["562.99736","susceptible","A828S","A","S"],["562.99815","susceptible","D678E","D","E"],["562.100036","susceptible","D678E","D","E"],["562.100036","susceptible","A828S","A","S"],["562.100393","susceptible","D678E","D","E"],["562.100832","susceptible","D678E","D","E"],["562.100832","susceptible","A828S","A","S"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003ePhenotype: %{customdata[1]}\u003cbr\u003eGene: gyrA\u003cbr\u003eVariant: %{customdata[2]}\u003cbr\u003eReference residue: %{customdata[3]}\u003cbr\u003eAlternative residue: %{customdata[4]}\u003cbr\u003eReference position: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"susceptible","marker":{"color":"#648078","line":{"color":"#FFFFFF","width":0.8},"size":6,"symbol":"diamond"},"mode":"markers","name":"Susceptible","showlegend":true,"x":{"dtype":"i2","bdata":"pgI8A6YCPAOmAqYCPAOmAqYCPAOmAqYCPAM="},"y":["S  562.99195","S  562.99195","S  562.99387","S  562.99387","S  562.99490","S  562.99736","S  562.99736","S  562.99815","S  562.100036","S  562.100036","S  562.100393","S  562.100832","S  562.100832"],"type":"scatter","xaxis":"x","yaxis":"y"},{"customdata":[["562.99091","resistant","S492N","S","N"],["562.99400","resistant","A618T","A","T"],["562.99633","resistant","A618T","A","T"],["562.99680","resistant","E185D","E","D"],["562.99801","resistant","A618T","A","T"],["562.99936","resistant","A618T","A","T"],["562.100264","resistant","E185D","E","D"],["562.100565","resistant","A618T","A","T"],["562.100632","resistant","A618T","A","T"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003ePhenotype: %{customdata[1]}\u003cbr\u003eGene: gyrB\u003cbr\u003eVariant: %{customdata[2]}\u003cbr\u003eReference residue: %{customdata[3]}\u003cbr\u003eAlternative residue: %{customdata[4]}\u003cbr\u003eReference position: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"resistant","marker":{"color":"#95645E","line":{"color":"#FFFFFF","width":0.8},"size":6,"symbol":"circle"},"mode":"markers","name":"Resistant","showlegend":false,"x":{"dtype":"i2","bdata":"7AFqAmoCuQBqAmoCuQBqAmoC"},"y":["R  562.99091","R  562.99400","R  562.99633","R  562.99680","R  562.99801","R  562.99936","R  562.100264","R  562.100565","R  562.100632"],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"customdata":[["562.99195","susceptible","E185D","E","D"],["562.99387","susceptible","E185D","E","D"],["562.99490","susceptible","E703D","E","D"],["562.99736","susceptible","E185D","E","D"],["562.99815","susceptible","E703D","E","D"],["562.100036","susceptible","E185D","E","D"],["562.100393","susceptible","E703D","E","D"],["562.100832","susceptible","E185D","E","D"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003ePhenotype: %{customdata[1]}\u003cbr\u003eGene: gyrB\u003cbr\u003eVariant: %{customdata[2]}\u003cbr\u003eReference residue: %{customdata[3]}\u003cbr\u003eAlternative residue: %{customdata[4]}\u003cbr\u003eReference position: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"susceptible","marker":{"color":"#648078","line":{"color":"#FFFFFF","width":0.8},"size":6,"symbol":"diamond"},"mode":"markers","name":"Susceptible","showlegend":false,"x":{"dtype":"i2","bdata":"uQC5AL8CuQC\u002fArkAvwK5AA=="},"y":["S  562.99195","S  562.99387","S  562.99490","S  562.99736","S  562.99815","S  562.100036","S  562.100393","S  562.100832"],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"customdata":[["562.99091","resistant","S80I","S","I"],["562.99091","resistant","M241I","M","I"],["562.99091","resistant","D475E","D","E"],["562.99400","resistant","S80I","S","I"],["562.99633","resistant","S80I","S","I"],["562.99633","resistant","E84V","E","V"],["562.99633","resistant","A192V","A","V"],["562.99633","resistant","A471G","A","G"],["562.99633","resistant","D475E","D","E"],["562.99633","resistant","Q481H","Q","H"],["562.99680","resistant","D475E","D","E"],["562.99680","resistant","T718A","T","A"],["562.99801","resistant","S80I","S","I"],["562.99936","resistant","S80I","S","I"],["562.99936","resistant","E84V","E","V"],["562.99936","resistant","A192V","A","V"],["562.99936","resistant","A471G","A","G"],["562.99936","resistant","D475E","D","E"],["562.99936","resistant","Q481H","Q","H"],["562.100264","resistant","D475E","D","E"],["562.100565","resistant","D475E","D","E"],["562.100565","resistant","T718A","T","A"],["562.100632","resistant","S80I","S","I"],["562.100632","resistant","E84V","E","V"],["562.100632","resistant","A192V","A","V"],["562.100632","resistant","A471G","A","G"],["562.100632","resistant","D475E","D","E"],["562.100632","resistant","Q481H","Q","H"],["562.100643","resistant","S80I","S","I"],["562.100643","resistant","L440R","L","R"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003ePhenotype: %{customdata[1]}\u003cbr\u003eGene: parC\u003cbr\u003eVariant: %{customdata[2]}\u003cbr\u003eReference residue: %{customdata[3]}\u003cbr\u003eAlternative residue: %{customdata[4]}\u003cbr\u003eReference position: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"resistant","marker":{"color":"#95645E","line":{"color":"#FFFFFF","width":0.8},"size":6,"symbol":"circle"},"mode":"markers","name":"Resistant","showlegend":false,"x":{"dtype":"i2","bdata":"UADxANsBUABQAFQAwADXAdsB4QHbAc4CUABQAFQAwADXAdsB4QHbAdsBzgJQAFQAwADXAdsB4QFQALgB"},"y":["R  562.99091","R  562.99091","R  562.99091","R  562.99400","R  562.99633","R  562.99633","R  562.99633","R  562.99633","R  562.99633","R  562.99633","R  562.99680","R  562.99680","R  562.99801","R  562.99936","R  562.99936","R  562.99936","R  562.99936","R  562.99936","R  562.99936","R  562.100264","R  562.100565","R  562.100565","R  562.100632","R  562.100632","R  562.100632","R  562.100632","R  562.100632","R  562.100632","R  562.100643","R  562.100643"],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"customdata":[["562.99195","susceptible","D475E","D","E"],["562.99387","susceptible","D475E","D","E"],["562.99736","susceptible","D475E","D","E"],["562.100036","susceptible","D475E","D","E"],["562.100036","susceptible","T718A","T","A"],["562.100832","susceptible","D475E","D","E"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003ePhenotype: %{customdata[1]}\u003cbr\u003eGene: parC\u003cbr\u003eVariant: %{customdata[2]}\u003cbr\u003eReference residue: %{customdata[3]}\u003cbr\u003eAlternative residue: %{customdata[4]}\u003cbr\u003eReference position: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"susceptible","marker":{"color":"#648078","line":{"color":"#FFFFFF","width":0.8},"size":6,"symbol":"diamond"},"mode":"markers","name":"Susceptible","showlegend":false,"x":{"dtype":"i2","bdata":"2wHbAdsB2wHOAtsB"},"y":["S  562.99195","S  562.99387","S  562.99736","S  562.100036","S  562.100036","S  562.100832"],"type":"scatter","xaxis":"x3","yaxis":"y3"},{"customdata":[["562.99400","resistant","L254Q","L","Q"],["562.99400","resistant","L416F","L","F"],["562.99801","resistant","L254Q","L","Q"],["562.99801","resistant","L416F","L","F"],["562.100643","resistant","S458T","S","T"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003ePhenotype: %{customdata[1]}\u003cbr\u003eGene: parE\u003cbr\u003eVariant: %{customdata[2]}\u003cbr\u003eReference residue: %{customdata[3]}\u003cbr\u003eAlternative residue: %{customdata[4]}\u003cbr\u003eReference position: %{x}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"resistant","marker":{"color":"#95645E","line":{"color":"#FFFFFF","width":0.8},"size":6,"symbol":"circle"},"mode":"markers","name":"Resistant","showlegend":false,"x":{"dtype":"i2","bdata":"\u002fgCgAf4AoAHKAQ=="},"y":["R  562.99400","R  562.99400","R  562.99801","R  562.99801","R  562.100643"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.99091","partial_sequence_not_assessed"],["562.99091","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["R  562.99091","R  562.99091"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.99195","partial_sequence_not_assessed"],["562.99195","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["S  562.99195","S  562.99195"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.99387","partial_sequence_not_assessed"],["562.99387","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["S  562.99387","S  562.99387"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.99633","partial_sequence_not_assessed"],["562.99633","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["R  562.99633","R  562.99633"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.99680","partial_sequence_not_assessed"],["562.99680","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["R  562.99680","R  562.99680"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.99736","partial_sequence_not_assessed"],["562.99736","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["S  562.99736","S  562.99736"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.99936","partial_sequence_not_assessed"],["562.99936","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["R  562.99936","R  562.99936"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.100264","partial_sequence_not_assessed"],["562.100264","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["R  562.100264","R  562.100264"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.100036","partial_sequence_not_assessed"],["562.100036","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["S  562.100036","S  562.100036"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.100565","partial_sequence_not_assessed"],["562.100565","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["R  562.100565","R  562.100565"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.100632","partial_sequence_not_assessed"],["562.100632","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["R  562.100632","R  562.100632"],"type":"scatter","xaxis":"x4","yaxis":"y4"},{"customdata":[["562.100832","partial_sequence_not_assessed"],["562.100832","partial_sequence_not_assessed"]],"hovertemplate":"\u003cb\u003e%{customdata[0]}\u003c\u002fb\u003e\u003cbr\u003eGene: parE\u003cbr\u003eStatus: Not assessed\u003cbr\u003eAssessment: %{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#A6AAA9","dash":"dash","width":5},"mode":"lines","showlegend":false,"x":[1,630],"y":["S  562.100832","S  562.100832"],"type":"scatter","xaxis":"x4","yaxis":"y4"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","margin":{"b":0,"l":0,"r":0,"t":30},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.19375],"title":{"text":"AA position"},"range":[0,892.5],"showgrid":true,"gridcolor":"#E7E9E7","zeroline":false},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Phenotype \u00b7 Genome ID"},"categoryorder":"array","categoryarray":["R  562.100264","R  562.100565","R  562.100632","R  562.100643","R  562.99091","R  562.99400","R  562.99633","R  562.99680","R  562.99801","R  562.99936","S  562.100036","S  562.100393","S  562.100832","S  562.100920","S  562.99195","S  562.99387","S  562.99490","S  562.99736","S  562.99815","S  562.99867"],"autorange":"reversed","showgrid":true,"gridcolor":"#ECEDEB"},"xaxis2":{"anchor":"y2","domain":[0.26875,0.4625],"title":{"text":"AA position"},"range":[0,820.08],"showgrid":true,"gridcolor":"#E7E9E7","zeroline":false},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"matches":"y","showticklabels":false},"xaxis3":{"anchor":"y3","domain":[0.5375,0.73125],"title":{"text":"AA position"},"range":[0,767.04],"showgrid":true,"gridcolor":"#E7E9E7","zeroline":false},"yaxis3":{"anchor":"x3","domain":[0.0,1.0],"matches":"y","showticklabels":false},"xaxis4":{"anchor":"y4","domain":[0.80625,1.0],"title":{"text":"AA position"},"range":[0,642.6],"showgrid":true,"gridcolor":"#E7E9E7","zeroline":false},"yaxis4":{"anchor":"x4","domain":[0.0,1.0],"matches":"y","showticklabels":false},"annotations":[{"font":{"size":16},"showarrow":false,"text":"gyrA","x":0.096875,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"gyrB","x":0.365625,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"parC","x":0.6343749999999999,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"parE","x":0.903125,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"shapes":[{"line":{"color":"#777C7D","dash":"dot","width":1},"opacity":0.8,"type":"line","x0":83,"x1":83,"xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"#777C7D","dash":"dot","width":1},"opacity":0.8,"type":"line","x0":87,"x1":87,"xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"#777C7D","dash":"dot","width":1},"opacity":0.8,"type":"line","x0":80,"x1":80,"xref":"x3","y0":0,"y1":1,"yref":"y3 domain"},{"line":{"color":"#777C7D","dash":"dot","width":1},"opacity":0.8,"type":"line","x0":84,"x1":84,"xref":"x3","y0":0,"y1":1,"yref":"y3 domain"}],"font":{"family":"Arial, sans-serif","size":11,"color":"#292B2C"},"margin":{"l":155,"r":30,"t":165,"b":80},"legend":{"title":{"text":"Original phenotype"},"orientation":"h","yanchor":"bottom","y":1.08,"xanchor":"left","x":0},"title":{"font":{"size":17},"text":"Amino-acid substitutions across four target proteins","x":0.01,"xanchor":"left","y":0.98,"yanchor":"top"},"paper_bgcolor":"#ECEDEB","plot_bgcolor":"#FFFFFF","height":820,"hovermode":"closest"},                        {"responsive": true}                    );
+}
+</script>
+
+
+<script>
+(function () {
+  const genes = ["gyrA", "gyrB", "parC", "parE"];
+  const palette = {
+    resistant: "#9E5A52",
+    susceptible: "#648078",
+    notAssessed: "#8E999B",
+    detected: "#648078",
+    none: "#D5B49A"
+  };
+
+  if (!window.Plotly || typeof D === "undefined" || !D.genes || !D.variants) {
+    console.error("Milestone 3 charts: required Plotly or data unavailable.");
+    return;
+  }
+
+  // Classify each gene assessment without treating partial sequences as zero.
+  const statusCounts = {
+    detected: genes.map(() => 0),
+    none: genes.map(() => 0),
+    notAssessed: genes.map(() => 0)
+  };
+
+  D.genes.forEach(record => {
+    const i = genes.indexOf(record.gene);
+    if (i < 0) return;
+
+    const status = String(record.assessment_status || "").toLowerCase();
+    if (status.includes("partial") || status.includes("not_assessed")) {
+      statusCounts.notAssessed[i]++;
+    } else if (status === "complete_sequence_no_substitution") {
+      statusCounts.none[i]++;
+    } else if (status === "substitutions_detected") {
+      statusCounts.detected[i]++;
+    }
+  });
+
+  const totals = {
+    detected: statusCounts.detected.reduce((a, b) => a + b, 0),
+    none: statusCounts.none.reduce((a, b) => a + b, 0),
+    notAssessed: statusCounts.notAssessed.reduce((a, b) => a + b, 0)
+  };
+
+  if (
+    D.genes.length !== 80 ||
+    totals.detected !== 53 ||
+    totals.none !== 15 ||
+    totals.notAssessed !== 12
+  ) {
+    console.error("Milestone 3 completeness validation failed.", totals);
+    return;
+  }
+
+  const completenessTraces = [
+    {
+      name: "Substitutions detected",
+      x: statusCounts.detected,
+      y: genes,
+      type: "bar",
+      orientation: "h",
+      marker: { color: palette.detected },
+      text: statusCounts.detected.map(String),
+      textposition: "inside",
+      hovertemplate: "%{y}<br>Substitutions detected: %{x}<extra></extra>"
+    },
+    {
+      name: "Complete, no substitution",
+      x: statusCounts.none,
+      y: genes,
+      type: "bar",
+      orientation: "h",
+      marker: { color: palette.none },
+      text: statusCounts.none.map(String),
+      textposition: "inside",
+      hovertemplate: "%{y}<br>Complete, no substitution: %{x}<extra></extra>"
+    },
+    {
+      name: "Partial / not assessed",
+      x: statusCounts.notAssessed,
+      y: genes,
+      type: "bar",
+      orientation: "h",
+      marker: { color: palette.notAssessed },
+      text: statusCounts.notAssessed.map(String),
+      textposition: "inside",
+      hovertemplate: "%{y}<br>Partial / not assessed: %{x}<extra></extra>"
+    }
+  ];
+
+  Plotly.newPlot(
+    "sequence-completeness-chart",
+    completenessTraces,
+    {
+      barmode: "stack",
+      height: 300,
+      margin: { l: 65, r: 15, t: 15, b: 55 },
+      xaxis: { title: "Gene assessments", rangemode: "tozero", dtick: 5 },
+      yaxis: { autorange: "reversed" },
+      legend: { orientation: "h", y: -0.28, font: { size: 10 } },
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: { color: "#34434A" }
+    },
+    { responsive: true, displaylogo: false }
+  );
+
+  // Count each substitution once per isolate and phenotype.
+  const grouped = new Map();
+
+  D.variants.forEach(v => {
+    const gene = v.gene;
+    const substitution = v.substitution;
+    const isolate = String(v.genome_id);
+    const phenotype = String(v.phenotype || "").toLowerCase();
+
+    if (!genes.includes(gene) || !substitution || !isolate) return;
+    if (phenotype !== "resistant" && phenotype !== "susceptible") return;
+
+    const key = gene + "|" + substitution;
+    if (!grouped.has(key)) {
+      grouped.set(key, {
+        gene,
+        substitution,
+        resistant: new Set(),
+        susceptible: new Set()
+      });
+    }
+    grouped.get(key)[phenotype].add(isolate);
+  });
+
+  const geneOrder = new Map(genes.map((g, i) => [g, i]));
+  const recurrent = Array.from(grouped.values())
+    .filter(v => v.resistant.size + v.susceptible.size >= 2)
+    .sort((a, b) =>
+      geneOrder.get(a.gene) - geneOrder.get(b.gene) ||
+      (b.resistant.size + b.susceptible.size) -
+      (a.resistant.size + a.susceptible.size) ||
+      a.substitution.localeCompare(b.substitution)
+    );
+
+  const labels = recurrent.map(v => v.gene + " · " + v.substitution);
+
+  const recurrentTraces = [
+    {
+      name: "Resistant isolates",
+      type: "bar",
+      orientation: "h",
+      y: labels,
+      x: recurrent.map(v => v.resistant.size),
+      marker: { color: palette.resistant },
+      customdata: recurrent.map(v => Array.from(v.resistant).sort().join(", ") || "None"),
+      text: recurrent.map(v => v.resistant.size ? String(v.resistant.size) : ""),
+      textposition: "outside",
+      hovertemplate: "%{y}<br>Resistant: %{x}<br>Isolates: %{customdata}<extra></extra>"
+    },
+    {
+      name: "Susceptible isolates",
+      type: "bar",
+      orientation: "h",
+      y: labels,
+      x: recurrent.map(v => v.susceptible.size),
+      marker: { color: palette.susceptible },
+      customdata: recurrent.map(v => Array.from(v.susceptible).sort().join(", ") || "None"),
+      text: recurrent.map(v => v.susceptible.size ? String(v.susceptible.size) : ""),
+      textposition: "outside",
+      hovertemplate: "%{y}<br>Susceptible: %{x}<br>Isolates: %{customdata}<extra></extra>"
+    }
+  ];
+
+  Plotly.newPlot(
+    "recurrent-substitutions-chart",
+    recurrentTraces,
+    {
+      barmode: "group",
+      height: Math.max(520, recurrent.length * 34 + 110),
+      margin: { l: 125, r: 35, t: 15, b: 65 },
+      xaxis: { title: "Unique isolates", rangemode: "tozero", dtick: 2 },
+      yaxis: { autorange: "reversed", automargin: true },
+      legend: { orientation: "h", y: -0.16 },
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: { color: "#34434A" },
+      hoverlabel: { align: "left" }
+    },
+    { responsive: true, displaylogo: false }
+  );
+
+
+  // Read-only substitution-to-isolate exploration.
+  const isolateDetail = document.getElementById("recurrent-isolate-detail");
+  const recurrentPlot = document.getElementById("recurrent-substitutions-chart");
+
+  function showSubstitutionIsolates(label) {
+    const match = recurrent.find(v => v.gene + " · " + v.substitution === label);
+    if (!match || !isolateDetail) return;
+
+    isolateDetail.replaceChildren();
+
+    const heading = document.createElement("strong");
+    heading.textContent = label;
+    isolateDetail.appendChild(heading);
+
+    const summary = document.createElement("p");
+    summary.textContent =
+      "Unique isolates: " + (match.resistant.size + match.susceptible.size) +
+      " · Resistant: " + match.resistant.size +
+      " · Susceptible: " + match.susceptible.size;
+    isolateDetail.appendChild(summary);
+
+    [
+      { label: "Resistant isolates", phenotype: "resistant", ids: match.resistant },
+      { label: "Susceptible isolates", phenotype: "susceptible", ids: match.susceptible }
+    ].forEach(group => {
+      const section = document.createElement("div");
+      section.style.marginTop = "10px";
+
+      const title = document.createElement("strong");
+      title.textContent = group.label;
+      section.appendChild(title);
+
+      const list = document.createElement("div");
+      list.style.display = "flex";
+      list.style.flexWrap = "wrap";
+      list.style.gap = "7px";
+      list.style.marginTop = "7px";
+
+      Array.from(group.ids).sort().forEach(id => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = id;
+        button.title = "Open isolate " + id + " in the existing evidence inspector";
+        button.addEventListener("click", () => {
+          if (typeof selectIsolate === "function") {
+            selectIsolate(id, true);
+          } else {
+            console.error("Existing isolate selection function is unavailable.");
+          }
+        });
+        list.appendChild(button);
+      });
+
+      if (group.ids.size === 0) {
+        const empty = document.createElement("span");
+        empty.textContent = "No isolates in this phenotype group.";
+        list.appendChild(empty);
+      }
+
+      section.appendChild(list);
+      isolateDetail.appendChild(section);
+    });
+  }
+
+  if (recurrentPlot) {
+    recurrentPlot.on("plotly_click", event => {
+      const point = event && event.points && event.points[0];
+      if (point && typeof point.y === "string") {
+        showSubstitutionIsolates(point.y);
+      }
+    });
+  }
+
+  console.info("Milestone 3 charts rendered.", {
+    assessments: D.genes.length,
+    completeness: totals,
+    recurrentSubstitutionTypes: recurrent.length
+  });
+})();
+</script>
+
 </body>
 </html>

@@ -1,0 +1,11 @@
+[workspace]
+authors = ["Karthika Harikumar Sangeetha"]
+channels = ['conda-forge', 'bioconda']
+name = "mlst_environment"
+platforms = ['osx-arm64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+mlst = ">=2.33.1,<3"

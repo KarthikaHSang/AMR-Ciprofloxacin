@@ -1,0 +1,311 @@
+
+===========================================================================
+ISOLATE: 562.100264 | GENE: ompC | CONTIG: 562.100264__contig_0022
+Reference protein length: 367 aa
+Sample protein length: 375 aa
+Alignment score: 1784.5
+Identical positions: 340
+Mismatches: 27
+Gap positions: 8
+
+target            0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDNKDVDGDQTYMRLG
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||.|.|||||||||||
+query             0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDDKSVDGDQTYMRLG
+
+target           60 FKGETQVTDQLTGYGQWEYQIQGNSAENENNSWTRVAFAGLKFQDVGSFDYGRNYGVVYD
+                 60 ||||||||||||||||||||||||..|.|||||||||||||||||.||||||||||||||
+query            60 FKGETQVTDQLTGYGQWEYQIQGNAPESENNSWTRVAFAGLKFQDIGSFDYGRNYGVVYD
+
+target          120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGKNGNPSGE
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||.||..|||
+query           120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGQNGSVSGE
+
+target          180 G---FTS-GVTNNGRDALRQNGDGVGGSITYDYEGFGIGGAISSSKRTDAQNTAAYIGNG
+                180 .---||.-|.|||||.|||||||||||||||||||||.|.|.||||||..||....||.|
+query           180 NDPDFTGHGITNNGRKALRQNGDGVGGSITYDYEGFGVGAAVSSSKRTWDQNNTGLIGTG
+
+target          236 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSL
+                240 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||.
+query           240 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSV
+
+target          296 AYLQSKGKNL----GRGYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRDAG
+                300 ||||||||||----||.||||||||||||||||||||||||||||||||||||||||.||
+query           300 AYLQSKGKNLGVVAGRNYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRAAG
+
+target          352 INTDNIVALGLVYQF 367
+                360 ||||.|||||||||| 375
+query           360 INTDDIVALGLVYQF 375
+
+
+
+===========================================================================
+ISOLATE: 562.100832 | GENE: ompC | CONTIG: 562.100832__contig_0130
+Reference protein length: 367 aa
+Sample protein length: 375 aa
+Alignment score: 1784.5
+Identical positions: 340
+Mismatches: 27
+Gap positions: 8
+
+target            0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDNKDVDGDQTYMRLG
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||.|.|||||||||||
+query             0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDDKSVDGDQTYMRLG
+
+target           60 FKGETQVTDQLTGYGQWEYQIQGNSAENENNSWTRVAFAGLKFQDVGSFDYGRNYGVVYD
+                 60 ||||||||||||||||||||||||..|.|||||||||||||||||.||||||||||||||
+query            60 FKGETQVTDQLTGYGQWEYQIQGNAPESENNSWTRVAFAGLKFQDIGSFDYGRNYGVVYD
+
+target          120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGKNGNPSGE
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||.||..|||
+query           120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGQNGSVSGE
+
+target          180 G---FTS-GVTNNGRDALRQNGDGVGGSITYDYEGFGIGGAISSSKRTDAQNTAAYIGNG
+                180 .---||.-|.|||||.|||||||||||||||||||||.|.|.||||||..||....||.|
+query           180 NDPDFTGHGITNNGRKALRQNGDGVGGSITYDYEGFGVGAAVSSSKRTWDQNNTGLIGTG
+
+target          236 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSL
+                240 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||.
+query           240 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSV
+
+target          296 AYLQSKGKNL----GRGYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRDAG
+                300 ||||||||||----||.||||||||||||||||||||||||||||||||||||||||.||
+query           300 AYLQSKGKNLGVVAGRNYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRAAG
+
+target          352 INTDNIVALGLVYQF 367
+                360 ||||.|||||||||| 375
+query           360 INTDDIVALGLVYQF 375
+
+
+
+===========================================================================
+ISOLATE: 562.99195 | GENE: ompC | CONTIG: 562.99195__contig_0094
+Reference protein length: 367 aa
+Sample protein length: 375 aa
+Alignment score: 1784.5
+Identical positions: 340
+Mismatches: 27
+Gap positions: 8
+
+target            0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDNKDVDGDQTYMRLG
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||.|.|||||||||||
+query             0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDDKSVDGDQTYMRLG
+
+target           60 FKGETQVTDQLTGYGQWEYQIQGNSAENENNSWTRVAFAGLKFQDVGSFDYGRNYGVVYD
+                 60 ||||||||||||||||||||||||..|.|||||||||||||||||.||||||||||||||
+query            60 FKGETQVTDQLTGYGQWEYQIQGNAPESENNSWTRVAFAGLKFQDIGSFDYGRNYGVVYD
+
+target          120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGKNGNPSGE
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||.||..|||
+query           120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGQNGSVSGE
+
+target          180 G---FTS-GVTNNGRDALRQNGDGVGGSITYDYEGFGIGGAISSSKRTDAQNTAAYIGNG
+                180 .---||.-|.|||||.|||||||||||||||||||||.|.|.||||||..||....||.|
+query           180 NDPDFTGHGITNNGRKALRQNGDGVGGSITYDYEGFGVGAAVSSSKRTWDQNNTGLIGTG
+
+target          236 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSL
+                240 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||.
+query           240 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSV
+
+target          296 AYLQSKGKNL----GRGYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRDAG
+                300 ||||||||||----||.||||||||||||||||||||||||||||||||||||||||.||
+query           300 AYLQSKGKNLGVVAGRNYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRAAG
+
+target          352 INTDNIVALGLVYQF 367
+                360 ||||.|||||||||| 375
+query           360 INTDDIVALGLVYQF 375
+
+
+
+===========================================================================
+ISOLATE: 562.99387 | GENE: ompC | CONTIG: 562.99387__contig_0040
+Reference protein length: 367 aa
+Sample protein length: 375 aa
+Alignment score: 1784.5
+Identical positions: 340
+Mismatches: 27
+Gap positions: 8
+
+target            0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDNKDVDGDQTYMRLG
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||.|.|||||||||||
+query             0 MKVKVLSLLVPALLVAGAANAAEVYNKDGNKLDLYGKVDGLHYFSDDKSVDGDQTYMRLG
+
+target           60 FKGETQVTDQLTGYGQWEYQIQGNSAENENNSWTRVAFAGLKFQDVGSFDYGRNYGVVYD
+                 60 ||||||||||||||||||||||||..|.|||||||||||||||||.||||||||||||||
+query            60 FKGETQVTDQLTGYGQWEYQIQGNAPESENNSWTRVAFAGLKFQDIGSFDYGRNYGVVYD
+
+target          120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGKNGNPSGE
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||.||..|||
+query           120 VTSWTDVLPEFGGDTYGSDNFMQQRGNGFATYRNTDFFGLVDGLNFAVQYQGQNGSVSGE
+
+target          180 G---FTS-GVTNNGRDALRQNGDGVGGSITYDYEGFGIGGAISSSKRTDAQNTAAYIGNG
+                180 .---||.-|.|||||.|||||||||||||||||||||.|.|.||||||..||....||.|
+query           180 NDPDFTGHGITNNGRKALRQNGDGVGGSITYDYEGFGVGAAVSSSKRTWDQNNTGLIGTG
+
+target          236 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSL
+                240 |||||||||||||||||||||||||||||||||||||||||||||||||||||||||||.
+query           240 DRAETYTGGLKYDANNIYLAAQYTQTYNATRVGSLGWANKAQNFEAVAQYQFDFGLRPSV
+
+target          296 AYLQSKGKNL----GRGYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRDAG
+                300 ||||||||||----||.||||||||||||||||||||||||||||||||||||||||.||
+query           300 AYLQSKGKNLGVVAGRNYDDEDILKYVDVGATYYFNKNMSTYVDYKINLLDDNQFTRAAG
+
+target          352 INTDNIVALGLVYQF 367
+                360 ||||.|||||||||| 375
+query           360 INTDDIVALGLVYQF 375
+
+
+
+===========================================================================
+ISOLATE: 562.100264 | GENE: ompF | CONTIG: 562.100264__contig_0087
+Reference protein length: 362 aa
+Sample protein length: 362 aa
+Alignment score: 1883.0
+Identical positions: 358
+Mismatches: 4
+Gap positions: 0
+
+target            0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query             0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+
+target           60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+                 60 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query            60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+
+target          120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+
+target          180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEAQPLGNGKKAEQWATGL
+                180 |||||||||||||||||||||||||||||||||||||||||||...||.|||||||||||
+query           180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEESSLGKGKKAEQWATGL
+
+target          240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+                240 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+
+target          300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+                300 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+
+target          360 QF 362
+                360 || 362
+query           360 QF 362
+
+
+
+===========================================================================
+ISOLATE: 562.100832 | GENE: ompF | CONTIG: 562.100832__contig_0087
+Reference protein length: 362 aa
+Sample protein length: 362 aa
+Alignment score: 1883.0
+Identical positions: 358
+Mismatches: 4
+Gap positions: 0
+
+target            0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query             0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+
+target           60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+                 60 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query            60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+
+target          120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+
+target          180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEAQPLGNGKKAEQWATGL
+                180 |||||||||||||||||||||||||||||||||||||||||||...||.|||||||||||
+query           180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEESSLGKGKKAEQWATGL
+
+target          240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+                240 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+
+target          300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+                300 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+
+target          360 QF 362
+                360 || 362
+query           360 QF 362
+
+
+
+===========================================================================
+ISOLATE: 562.99195 | GENE: ompF | CONTIG: 562.99195__contig_0032
+Reference protein length: 362 aa
+Sample protein length: 362 aa
+Alignment score: 1883.0
+Identical positions: 358
+Mismatches: 4
+Gap positions: 0
+
+target            0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query             0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+
+target           60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+                 60 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query            60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+
+target          120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+
+target          180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEAQPLGNGKKAEQWATGL
+                180 |||||||||||||||||||||||||||||||||||||||||||...||.|||||||||||
+query           180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEESSLGKGKKAEQWATGL
+
+target          240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+                240 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+
+target          300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+                300 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+
+target          360 QF 362
+                360 || 362
+query           360 QF 362
+
+
+
+===========================================================================
+ISOLATE: 562.99387 | GENE: ompF | CONTIG: 562.99387__contig_0073
+Reference protein length: 362 aa
+Sample protein length: 362 aa
+Alignment score: 1883.0
+Identical positions: 358
+Mismatches: 4
+Gap positions: 0
+
+target            0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+                  0 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query             0 MMKRNILAVIVPALLVAGTANAAEIYNKDGNKVDLYGKAVGLHYFSKGNGENSYGGNGDM
+
+target           60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+                 60 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query            60 TYARLGFKGETQINSDLTGYGQWEYNFQGNNSEGADAQTGNKTRLAFAGLKYADVGSFDY
+
+target          120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+                120 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           120 GRNYGVVYDALGYTDMLPEFGGDTAYSDDFFVGRVGGVATYRNSNFFGLVDGLNFAVQYL
+
+target          180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEAQPLGNGKKAEQWATGL
+                180 |||||||||||||||||||||||||||||||||||||||||||...||.|||||||||||
+query           180 GKNERDTARRSNGDGVGGSISYEYEGFGIVGAYGAADRTNLQEESSLGKGKKAEQWATGL
+
+target          240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+                240 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           240 KYDANNIYLAANYGETRNATPITNKFTNTSGFANKTQDVLLVAQYQFDFGLRPSIAYTKS
+
+target          300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+                300 ||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+query           300 KAKDVEGIGDVDLVNYFEVGATYYFNKNMSTYVDYIINQIDSDNKLGVGSDDTVAVGIVY
+
+target          360 QF 362
+                360 || 362
+query           360 QF 362
+

@@ -1,0 +1,9 @@
+gene	genome_id	best_contig	identity_percent	query_coverage_percent	alignment_length	reference_length_bp	extracted_length_bp	strand	distance_to_nearest_contig_edge_bp	reading_frame_divisible_by_3	translated_length_aa_including_stop	reference_protein_length_aa	terminal_stop_codon	internal_stop_codons	alternative_hits_in_blast_output	best_bitscore	second_best_bitscore
+ompC	562.100264	562.100264__contig_0022	91.135	100.0	1128	1104	1128	minus	166720	True	376	367	True	0	10	1588.0	350.0
+ompC	562.100832	562.100832__contig_0130	91.135	100.0	1128	1104	1128	minus	230671	True	376	367	True	0	10	1588.0	350.0
+ompC	562.99195	562.99195__contig_0094	91.135	100.0	1128	1104	1128	plus	231387	True	376	367	True	0	10	1588.0	350.0
+ompC	562.99387	562.99387__contig_0040	91.135	100.0	1128	1104	1128	minus	229939	True	376	367	True	0	10	1588.0	350.0
+ompF	562.100264	562.100264__contig_0087	98.257	100.0	1090	1089	1089	minus	106739	True	363	362	True	0	7	1874.0	340.0
+ompF	562.100832	562.100832__contig_0087	98.257	100.0	1090	1089	1089	plus	58660	True	363	362	True	0	7	1874.0	340.0
+ompF	562.99195	562.99195__contig_0032	98.257	100.0	1090	1089	1089	plus	124241	True	363	362	True	0	7	1874.0	340.0
+ompF	562.99387	562.99387__contig_0073	98.257	100.0	1090	1089	1089	plus	124269	True	363	362	True	0	7	1874.0	340.0

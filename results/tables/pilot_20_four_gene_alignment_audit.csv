@@ -1,0 +1,5 @@
+gene,isolate_proteins,total_sequences_including_reference,reference_length_aa,alignment_length_aa,reference_gap_count,total_isolate_gap_count,alignment_status
+gyrA,20,21,875,875,0,0,passed
+gyrB,20,21,804,804,0,0,passed
+parC,20,21,752,752,0,0,passed
+parE,8,9,630,630,0,0,passed

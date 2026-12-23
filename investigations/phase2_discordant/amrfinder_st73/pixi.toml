@@ -1,0 +1,11 @@
+[workspace]
+authors = ["Karthika Harikumar Sangeetha"]
+channels = ['conda-forge', "bioconda"]
+name = "amrfinder_st73"
+platforms = ['osx-arm64']
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+ncbi-amrfinderplus = ">=4.2.22,<5"

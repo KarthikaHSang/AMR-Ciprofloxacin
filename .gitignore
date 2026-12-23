@@ -1,0 +1,55 @@
+# Original datasets and local database
+data/
+
+# Large/intermediate phenotype tables
+results/tables/*
+!results/tables/pilot_amino_acid_variants.csv
+
+# Python temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# macOS files
+.DS_Store
+.AppleDouble
+
+# Temporary files
+*.tmp
+*.log
+
+# Local Pixi environments and caches (keep pixi.toml and pixi.lock)
+**/.pixi/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# BLAST database index files
+*.nhr
+*.nin
+*.nsq
+*.ndb
+*.not
+*.ntf
+*.nto
+*.njs
+
+# Phase 2 working assembly (re-fetch from source accessions)
+investigations/phase2_discordant/porin_analysis/work/st73_combined_contigs.fasta
+
+# Curated 20-isolate genomic evidence for the public release
+!results/tables/pilot_20_genomes.csv
+!results/tables/pilot_20_genome_amino_acid_variants.csv
+!results/tables/pilot_20_genome_isolate_summary.csv
+!results/tables/pilot_20_genome_qrdr_codon_validation.csv
+!results/tables/pilot_20_four_gene_amino_acid_variants.csv
+!results/tables/pilot_20_four_gene_translation_audit.csv
+!results/tables/pilot_20_four_gene_extraction_audit.csv
+!results/tables/pilot_20_four_gene_alignment_audit.csv
+!results/tables/blast_pilot_20_four_gene_audit.csv
+!results/tables/pilot_20_four_gene_integrated_gene_assessments.csv
+!results/tables/pilot_20_four_gene_integrated_isolate_summary.csv
+!results/tables/pilot_20_achtman_mlst_results.csv

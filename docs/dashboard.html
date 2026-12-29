@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond QRDR | AMR Dashboard</title>
+<script src="plotly-4.1.1.min.js"></script>
+
+<style>
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    background:#edf3f2;
+    color:#193e43;
+    font-family:Arial, Helvetica, sans-serif;
+}
+main {
+    height:100vh;
+    min-height:780px;
+    padding:12px;
+    display:grid;
+    grid-template-rows:60px 86px 1fr 22px;
+    gap:10px;
+}
+header {
+    background:#193e43;
+    color:white;
+    border-radius:7px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 20px;
+    gap:16px;
+}
+h1 { margin:0; font-size:21px; letter-spacing:1px; }
+.subtitle { color:#c5deda; font-size:11px; margin-top:5px; }
+.filters { display:flex; align-items:center; gap:10px; }
+select,button {
+    border:1px solid #a2bcb8;
+    background:white;
+    color:#193e43;
+    border-radius:5px;
+    padding:8px;
+    font-size:12px;
+}
+button { cursor:pointer; }
+.kpis {
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:10px;
+}
+.kpi,.card {
+    background:white;
+    border:1px solid #dce6e3;
+    border-radius:7px;
+    box-shadow:0 2px 5px #193e4308;
+}
+.kpi {
+    padding:12px;
+    border-top:3px solid #548d88;
+}
+.kpi strong {
+    display:block;
+    font-size:clamp(20px,2vw,32px);
+}
+.kpi span { font-size:11px; color:#526e70; }
+.charts {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:10px;
+    min-height:0;
+}
+.card {
+    display:flex;
+    flex-direction:column;
+    padding:12px;
+    overflow:hidden;
+    min-width:0;
+    min-height:0;
+}
+h2 { font-size:14px; margin:0 0 4px; }
+.note { font-size:10px; color:#647678; margin:3px 0; }
+.plot { flex:1; min-height:0; width:100%; }
+footer {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:10px;
+    color:#526e70;
+}
+footer a { color:#193e43; }
+#error { color:#9e3939; font-weight:bold; }
+@media(max-width:1050px) {
+    main { height:auto; }
+    .charts {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        grid-template-rows:none;
+    }
+    .card { height:340px; }
+    .kpis { grid-template-columns:repeat(3,1fr); }
+    main { grid-template-rows:auto auto auto auto; }
+}
+@media(max-width:650px) {
+    header { flex-direction:column; align-items:flex-start; }
+    .filters { flex-wrap:wrap; }
+    .charts { grid-template-columns:1fr; }
+    .kpis { grid-template-columns:repeat(2,1fr); }
+    footer { flex-wrap:wrap; gap:6px; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<header>
+    <div>
+        <h1>BEYOND QRDR | AMR</h1>
+        <div class="subtitle">
+            E. coli · Ciprofloxacin resistance
+        </div>
+    </div>
+    <div class="filters">
+        <select id="phenotype" aria-label="Recorded phenotype">
+            <option value="all">All phenotypes</option>
+            <option value="resistant">Resistant</option>
+            <option value="susceptible">Susceptible</option>
+        </select>
+        <select id="gene" aria-label="Gene">
+            <option value="all">All genes</option>
+            <option>gyrA</option>
+            <option>gyrB</option>
+            <option>parC</option>
+            <option>parE</option>
+        </select>
+        <button id="reset">Reset</button>
+    </div>
+</header>
+
+<section class="kpis">
+    <div class="kpi"><strong id="k1"></strong><span>Source records</span></div>
+    <div class="kpi"><strong id="k2"></strong><span>Unique genomes</span></div>
+    <div class="kpi"><strong id="k3"></strong><span>Retained records</span></div>
+    <div class="kpi"><strong id="k4"></strong><span>Selected pilot isolates</span></div>
+    <div class="kpi"><strong id="k5"></strong><span>Substitution observations</span></div>
+    <div class="kpi"><strong id="k6"></strong><span>Validated assessments</span></div>
+</section>
+
+<section class="charts">
+    <article class="card">
+        <h2>Recorded phenotype distribution</h2>
+        <div class="note">Original source records · fixed population</div>
+        <div id="phenotypes" class="plot"></div>
+    </article>
+
+    <article class="card">
+        <h2>Substitutions by gene</h2>
+        <div class="note">Selected pilot observations</div>
+        <div id="substitutions" class="plot"></div>
+    </article>
+
+    <article class="card">
+        <h2>Sequence assessment</h2>
+        <div class="note">Selected gene assessments</div>
+        <div id="assessment" class="plot"></div>
+    </article>
+
+    <article class="card">
+        <h2>QRDR-positive isolates</h2>
+        <div class="note">Original phenotype labels · all QRDR genes</div>
+        <div id="qrdr" class="plot"></div>
+    </article>
+
+    <article class="card">
+        <h2>Isolate substitution heatmap</h2>
+        <div class="note">Grey = not assessed · white = zero detected</div>
+        <div id="heatmap" class="plot"></div>
+    </article>
+
+    <article class="card">
+        <h2>Data retention</h2>
+        <div class="note">Original phenotype audit · fixed population</div>
+        <div id="retention" class="plot"></div>
+    </article>
+</section>
+
+<footer>
+    <span>Exploratory pilot · Observed evidence · No causal claims</span>
+    <span id="error" role="alert"></span>
+    <a href="index.html">Detailed Evidence Explorer</a>
+</footer>
+
+</main>
+
+<script>
+const D = {"audit":{"original_records":16789,"unique_genome_ids":11827,"retained_records":16302,"excluded_records":487,"missing_phenotype_records":7351,"susceptible_records":6655,"resistant_records":2635,"intermediate_records":148},"genes":["gyrA","gyrB","parC","parE"],"isolates":[{"id":"562.99091","phenotype":"resistant","qrdr":3},{"id":"562.99195","phenotype":"susceptible","qrdr":0},{"id":"562.99400","phenotype":"resistant","qrdr":3},{"id":"562.99387","phenotype":"susceptible","qrdr":0},{"id":"562.99633","phenotype":"resistant","qrdr":4},{"id":"562.99680","phenotype":"resistant","qrdr":0},{"id":"562.99490","phenotype":"susceptible","qrdr":0},{"id":"562.99736","phenotype":"susceptible","qrdr":0},{"id":"562.99801","phenotype":"resistant","qrdr":3},{"id":"562.99936","phenotype":"resistant","qrdr":4},{"id":"562.99815","phenotype":"susceptible","qrdr":0},{"id":"562.99867","phenotype":"susceptible","qrdr":0},{"id":"562.100264","phenotype":"resistant","qrdr":0},{"id":"562.100036","phenotype":"susceptible","qrdr":0},{"id":"562.100565","phenotype":"resistant","qrdr":1},{"id":"562.100393","phenotype":"susceptible","qrdr":0},{"id":"562.100632","phenotype":"resistant","qrdr":4},{"id":"562.100643","phenotype":"resistant","qrdr":3},{"id":"562.100832","phenotype":"susceptible","qrdr":0},{"id":"562.100920","phenotype":"susceptible","qrdr":0}],"variants":[{"id":"562.99091","gene":"gyrA","phenotype":"resistant"},{"id":"562.99091","gene":"gyrA","phenotype":"resistant"},{"id":"562.99091","gene":"gyrA","phenotype":"resistant"},{"id":"562.99195","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99195","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99400","gene":"gyrA","phenotype":"resistant"},{"id":"562.99400","gene":"gyrA","phenotype":"resistant"},{"id":"562.99400","gene":"gyrA","phenotype":"resistant"},{"id":"562.99400","gene":"gyrA","phenotype":"resistant"},{"id":"562.99387","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99387","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99633","gene":"gyrA","phenotype":"resistant"},{"id":"562.99633","gene":"gyrA","phenotype":"resistant"},{"id":"562.99633","gene":"gyrA","phenotype":"resistant"},{"id":"562.99680","gene":"gyrA","phenotype":"resistant"},{"id":"562.99680","gene":"gyrA","phenotype":"resistant"},{"id":"562.99490","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99736","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99736","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99801","gene":"gyrA","phenotype":"resistant"},{"id":"562.99801","gene":"gyrA","phenotype":"resistant"},{"id":"562.99801","gene":"gyrA","phenotype":"resistant"},{"id":"562.99801","gene":"gyrA","phenotype":"resistant"},{"id":"562.99936","gene":"gyrA","phenotype":"resistant"},{"id":"562.99936","gene":"gyrA","phenotype":"resistant"},{"id":"562.99936","gene":"gyrA","phenotype":"resistant"},{"id":"562.99815","gene":"gyrA","phenotype":"susceptible"},{"id":"562.100264","gene":"gyrA","phenotype":"resistant"},{"id":"562.100264","gene":"gyrA","phenotype":"resistant"},{"id":"562.100036","gene":"gyrA","phenotype":"susceptible"},{"id":"562.100036","gene":"gyrA","phenotype":"susceptible"},{"id":"562.100565","gene":"gyrA","phenotype":"resistant"},{"id":"562.100565","gene":"gyrA","phenotype":"resistant"},{"id":"562.100565","gene":"gyrA","phenotype":"resistant"},{"id":"562.100393","gene":"gyrA","phenotype":"susceptible"},{"id":"562.100632","gene":"gyrA","phenotype":"resistant"},{"id":"562.100632","gene":"gyrA","phenotype":"resistant"},{"id":"562.100632","gene":"gyrA","phenotype":"resistant"},{"id":"562.100643","gene":"gyrA","phenotype":"resistant"},{"id":"562.100643","gene":"gyrA","phenotype":"resistant"},{"id":"562.100832","gene":"gyrA","phenotype":"susceptible"},{"id":"562.100832","gene":"gyrA","phenotype":"susceptible"},{"id":"562.99091","gene":"gyrB","phenotype":"resistant"},{"id":"562.99195","gene":"gyrB","phenotype":"susceptible"},{"id":"562.99400","gene":"gyrB","phenotype":"resistant"},{"id":"562.99387","gene":"gyrB","phenotype":"susceptible"},{"id":"562.99633","gene":"gyrB","phenotype":"resistant"},{"id":"562.99680","gene":"gyrB","phenotype":"resistant"},{"id":"562.99490","gene":"gyrB","phenotype":"susceptible"},{"id":"562.99736","gene":"gyrB","phenotype":"susceptible"},{"id":"562.99801","gene":"gyrB","phenotype":"resistant"},{"id":"562.99936","gene":"gyrB","phenotype":"resistant"},{"id":"562.99815","gene":"gyrB","phenotype":"susceptible"},{"id":"562.100264","gene":"gyrB","phenotype":"resistant"},{"id":"562.100036","gene":"gyrB","phenotype":"susceptible"},{"id":"562.100565","gene":"gyrB","phenotype":"resistant"},{"id":"562.100393","gene":"gyrB","phenotype":"susceptible"},{"id":"562.100632","gene":"gyrB","phenotype":"resistant"},{"id":"562.100832","gene":"gyrB","phenotype":"susceptible"},{"id":"562.99091","gene":"parC","phenotype":"resistant"},{"id":"562.99091","gene":"parC","phenotype":"resistant"},{"id":"562.99091","gene":"parC","phenotype":"resistant"},{"id":"562.99195","gene":"parC","phenotype":"susceptible"},{"id":"562.99400","gene":"parC","phenotype":"resistant"},{"id":"562.99387","gene":"parC","phenotype":"susceptible"},{"id":"562.99633","gene":"parC","phenotype":"resistant"},{"id":"562.99633","gene":"parC","phenotype":"resistant"},{"id":"562.99633","gene":"parC","phenotype":"resistant"},{"id":"562.99633","gene":"parC","phenotype":"resistant"},{"id":"562.99633","gene":"parC","phenotype":"resistant"},{"id":"562.99633","gene":"parC","phenotype":"resistant"},{"id":"562.99680","gene":"parC","phenotype":"resistant"},{"id":"562.99680","gene":"parC","phenotype":"resistant"},{"id":"562.99736","gene":"parC","phenotype":"susceptible"},{"id":"562.99801","gene":"parC","phenotype":"resistant"},{"id":"562.99936","gene":"parC","phenotype":"resistant"},{"id":"562.99936","gene":"parC","phenotype":"resistant"},{"id":"562.99936","gene":"parC","phenotype":"resistant"},{"id":"562.99936","gene":"parC","phenotype":"resistant"},{"id":"562.99936","gene":"parC","phenotype":"resistant"},{"id":"562.99936","gene":"parC","phenotype":"resistant"},{"id":"562.100264","gene":"parC","phenotype":"resistant"},{"id":"562.100036","gene":"parC","phenotype":"susceptible"},{"id":"562.100036","gene":"parC","phenotype":"susceptible"},{"id":"562.100565","gene":"parC","phenotype":"resistant"},{"id":"562.100565","gene":"parC","phenotype":"resistant"},{"id":"562.100632","gene":"parC","phenotype":"resistant"},{"id":"562.100632","gene":"parC","phenotype":"resistant"},{"id":"562.100632","gene":"parC","phenotype":"resistant"},{"id":"562.100632","gene":"parC","phenotype":"resistant"},{"id":"562.100632","gene":"parC","phenotype":"resistant"},{"id":"562.100632","gene":"parC","phenotype":"resistant"},{"id":"562.100643","gene":"parC","phenotype":"resistant"},{"id":"562.100643","gene":"parC","phenotype":"resistant"},{"id":"562.100832","gene":"parC","phenotype":"susceptible"},{"id":"562.99400","gene":"parE","phenotype":"resistant"},{"id":"562.99400","gene":"parE","phenotype":"resistant"},{"id":"562.99801","gene":"parE","phenotype":"resistant"},{"id":"562.99801","gene":"parE","phenotype":"resistant"},{"id":"562.100643","gene":"parE","phenotype":"resistant"}],"assessments":[{"id":"562.99091","gene":"gyrA","count":3},{"id":"562.99091","gene":"gyrB","count":1},{"id":"562.99091","gene":"parC","count":3},{"id":"562.99091","gene":"parE","count":null},{"id":"562.99195","gene":"gyrA","count":2},{"id":"562.99195","gene":"gyrB","count":1},{"id":"562.99195","gene":"parC","count":1},{"id":"562.99195","gene":"parE","count":null},{"id":"562.99400","gene":"gyrA","count":4},{"id":"562.99400","gene":"gyrB","count":1},{"id":"562.99400","gene":"parC","count":1},{"id":"562.99400","gene":"parE","count":2},{"id":"562.99387","gene":"gyrA","count":2},{"id":"562.99387","gene":"gyrB","count":1},{"id":"562.99387","gene":"parC","count":1},{"id":"562.99387","gene":"parE","count":null},{"id":"562.99633","gene":"gyrA","count":3},{"id":"562.99633","gene":"gyrB","count":1},{"id":"562.99633","gene":"parC","count":6},{"id":"562.99633","gene":"parE","count":null},{"id":"562.99680","gene":"gyrA","count":2},{"id":"562.99680","gene":"gyrB","count":1},{"id":"562.99680","gene":"parC","count":2},{"id":"562.99680","gene":"parE","count":null},{"id":"562.99490","gene":"gyrA","count":1},{"id":"562.99490","gene":"gyrB","count":1},{"id":"562.99490","gene":"parC","count":0},{"id":"562.99490","gene":"parE","count":0},{"id":"562.99736","gene":"gyrA","count":2},{"id":"562.99736","gene":"gyrB","count":1},{"id":"562.99736","gene":"parC","count":1},{"id":"562.99736","gene":"parE","count":null},{"id":"562.99801","gene":"gyrA","count":4},{"id":"562.99801","gene":"gyrB","count":1},{"id":"562.99801","gene":"parC","count":1},{"id":"562.99801","gene":"parE","count":2},{"id":"562.99936","gene":"gyrA","count":3},{"id":"562.99936","gene":"gyrB","count":1},{"id":"562.99936","gene":"parC","count":6},{"id":"562.99936","gene":"parE","count":null},{"id":"562.99815","gene":"gyrA","count":1},{"id":"562.99815","gene":"gyrB","count":1},{"id":"562.99815","gene":"parC","count":0},{"id":"562.99815","gene":"parE","count":0},{"id":"562.99867","gene":"gyrA","count":0},{"id":"562.99867","gene":"gyrB","count":0},{"id":"562.99867","gene":"parC","count":0},{"id":"562.99867","gene":"parE","count":0},{"id":"562.100264","gene":"gyrA","count":2},{"id":"562.100264","gene":"gyrB","count":1},{"id":"562.100264","gene":"parC","count":1},{"id":"562.100264","gene":"parE","count":null},{"id":"562.100036","gene":"gyrA","count":2},{"id":"562.100036","gene":"gyrB","count":1},{"id":"562.100036","gene":"parC","count":2},{"id":"562.100036","gene":"parE","count":null},{"id":"562.100565","gene":"gyrA","count":3},{"id":"562.100565","gene":"gyrB","count":1},{"id":"562.100565","gene":"parC","count":2},{"id":"562.100565","gene":"parE","count":null},{"id":"562.100393","gene":"gyrA","count":1},{"id":"562.100393","gene":"gyrB","count":1},{"id":"562.100393","gene":"parC","count":0},{"id":"562.100393","gene":"parE","count":0},{"id":"562.100632","gene":"gyrA","count":3},{"id":"562.100632","gene":"gyrB","count":1},{"id":"562.100632","gene":"parC","count":6},{"id":"562.100632","gene":"parE","count":null},{"id":"562.100643","gene":"gyrA","count":2},{"id":"562.100643","gene":"gyrB","count":0},{"id":"562.100643","gene":"parC","count":2},{"id":"562.100643","gene":"parE","count":1},{"id":"562.100832","gene":"gyrA","count":2},{"id":"562.100832","gene":"gyrB","count":1},{"id":"562.100832","gene":"parC","count":1},{"id":"562.100832","gene":"parE","count":null},{"id":"562.100920","gene":"gyrA","count":0},{"id":"562.100920","gene":"gyrB","count":0},{"id":"562.100920","gene":"parC","count":0},{"id":"562.100920","gene":"parE","count":0}]};
+
+const C = {
+    teal:"#548d88",
+    dark:"#193e43",
+    resistant:"#ad7063",
+    grey:"#a3b0b2",
+    pale:"#e7efed",
+    yellow:"#d7b478"
+};
+
+const fmt = n => n.toLocaleString("en-GB");
+
+function put(id,value) {
+    document.getElementById(id).textContent = value;
+}
+
+const cfg = {
+    responsive:true,
+    displaylogo:false,
+    displayModeBar:false
+};
+
+const layout = {
+    autosize:true,
+    paper_bgcolor:"#ffffff",
+    plot_bgcolor:"#ffffff",
+    font:{family:"Arial",size:11,color:C.dark},
+    margin:{l:42,r:15,t:16,b:38},
+    xaxis:{automargin:true},
+    yaxis:{automargin:true,gridcolor:"#edf3f2"}
+};
+
+function plot(id,traces,extra={}) {
+    return Plotly.react(
+        id,traces,{...layout,...extra},cfg
+    );
+}
+
+async function render() {
+
+    try {
+        if(typeof Plotly === "undefined") {
+            throw new Error("Plotly dependency unavailable");
+        }
+
+        const p = document.getElementById("phenotype").value;
+        const g = document.getElementById("gene").value;
+
+        const isolates = D.isolates.filter(
+            r => p==="all" || r.phenotype===p
+        );
+
+        const ids = new Set(isolates.map(r=>r.id));
+
+        const genes = D.genes.filter(
+            x => g==="all" || x===g
+        );
+
+        const variants = D.variants.filter(
+            r=>ids.has(r.id) && genes.includes(r.gene)
+        );
+
+        const assessments = D.assessments.filter(
+            r=>ids.has(r.id) && genes.includes(r.gene)
+        );
+
+        const valid = assessments.filter(
+            r=>r.count!==null
+        ).length;
+
+        const partial = assessments.length-valid;
+        const a = D.audit;
+
+        put("k1",fmt(a.original_records));
+        put("k2",fmt(a.unique_genome_ids));
+        put("k3",fmt(a.retained_records));
+        put("k4",isolates.length);
+        put("k5",variants.length);
+        put("k6",`${valid}/${assessments.length}`);
+
+        const groups = ["resistant","susceptible"].filter(
+            x=>p==="all" || x===p
+        );
+
+        const labels = groups.map(
+            x=>x==="resistant"?"Resistant":"Susceptible"
+        );
+
+        const qrdr = groups.map(
+            x=>isolates.filter(
+                r=>r.phenotype===x && r.qrdr>0
+            ).length
+        );
+
+        const totals = groups.map(
+            x=>isolates.filter(r=>r.phenotype===x).length
+        );
+
+        const assessmentMap = new Map(
+            assessments.map(
+                r=>[`${r.id}|${r.gene}`,r.count]
+            )
+        );
+
+        const z = isolates.map(
+            r=>genes.map(g=>{
+                const n=assessmentMap.get(`${r.id}|${g}`);
+                return n===null || n===undefined ? -1:n;
+            })
+        );
+
+        const hover = z.map((row,i)=>row.map((n,j)=>
+            `${isolates[i].id} · ${genes[j]}<br>`+
+            (n===-1?"Not assessed":`${n} substitutions`)
+        ));
+
+        await Promise.all([
+
+            plot("phenotypes",[{
+                type:"bar",
+                x:["Missing","Susceptible","Resistant","Intermediate"],
+                y:[
+                    a.missing_phenotype_records,
+                    a.susceptible_records,
+                    a.resistant_records,
+                    a.intermediate_records
+                ],
+                marker:{color:[
+                    C.grey,C.teal,C.resistant,C.yellow
+                ]},
+                texttemplate:"%{y:,}",
+                textposition:"outside",
+                cliponaxis:false
+            }],{
+                yaxis:{range:[0,8800],gridcolor:"#edf3f2"}
+            }),
+
+            plot("substitutions",groups.map((group,i)=>({
+                type:"bar",
+                name:labels[i],
+                x:genes,
+                y:genes.map(g=>variants.filter(
+                    r=>r.gene===g && r.phenotype===group
+                ).length),
+                marker:{
+                    color:group==="resistant"
+                    ?C.resistant:C.teal
+                },
+                textposition:"auto",
+                texttemplate:"%{y}"
+            })),{
+                barmode:"stack",
+                legend:{orientation:"h",y:1.12}
+            }),
+
+            plot("assessment",[{
+                type:"pie",
+                labels:["Validated","Not assessed"],
+                values:[valid,partial],
+                hole:0.67,
+                sort:false,
+                marker:{colors:[C.teal,C.grey]},
+                textinfo:"label+value",
+                textposition:"outside",
+                hoverinfo:"label+value+percent"
+            }],{
+                showlegend:false,
+                margin:{l:45,r:45,t:22,b:20},
+                annotations:[{
+                    text:assessments.length
+                        ?`${(100*valid/assessments.length).toFixed(0)}%`
+                        :"—",
+                    x:0.5,y:0.5,
+                    showarrow:false,
+                    font:{size:24}
+                }]
+            }),
+
+            plot("qrdr",[
+                {
+                    type:"bar",
+                    name:"QRDR-positive",
+                    x:labels,
+                    y:qrdr,
+                    marker:{color:C.resistant},
+                    text:qrdr.map((n,i)=>`${n}/${totals[i]}`),
+                    textposition:"inside"
+                },
+                {
+                    type:"bar",
+                    name:"None detected",
+                    x:labels,
+                    y:totals.map((n,i)=>n-qrdr[i]),
+                    marker:{color:C.pale}
+                }
+            ],{
+                barmode:"stack",
+                yaxis:{range:[0,11],dtick:2},
+                legend:{orientation:"h",y:1.12}
+            }),
+
+            plot("heatmap",[{
+                type:"heatmap",
+                x:genes,
+                y:isolates.map(r=>r.id),
+                z:z,
+                text:hover,
+                hovertemplate:"%{text}<extra></extra>",
+                zmin:-1,
+                zmax:6,
+                colorscale:[
+                    [0,C.grey],
+                    [0.07,C.grey],
+                    [0.071,"#ffffff"],
+                    [0.21,"#ffffff"],
+                    [0.22,"#dcece8"],
+                    [1,C.dark]
+                ],
+                xgap:3,
+                ygap:2,
+                showscale:false
+            }],{
+                margin:{l:77,r:15,t:24,b:10},
+                xaxis:{side:"top",tickfont:{size:10}},
+                yaxis:{
+                    autorange:"reversed",
+                    tickmode:"linear",
+                    dtick:1,
+                    tickfont:{size:8}
+                }
+            }),
+
+            plot("retention",[{
+                type:"pie",
+                labels:["Retained","Excluded"],
+                values:[a.retained_records,a.excluded_records],
+                marker:{colors:[C.teal,C.resistant]},
+                hole:0.67,
+                sort:false,
+                textinfo:"label+value",
+                hoverinfo:"label+value+percent"
+            }],{
+                showlegend:false,
+                margin:{l:45,r:45,t:22,b:20},
+                annotations:[{
+                    text:`${(100*a.retained_records/a.original_records).toFixed(1)}%`,
+                    x:0.5,y:0.5,
+                    showarrow:false,
+                    font:{size:24}
+                }]
+            })
+        ]);
+
+        put("error","");
+
+    } catch(e) {
+        put("error","Chart error: "+e.message);
+        console.error(e);
+    }
+}
+
+document.getElementById("phenotype")
+    .addEventListener("change",render);
+
+document.getElementById("gene")
+    .addEventListener("change",render);
+
+document.getElementById("reset")
+    .addEventListener("click",()=>{
+        document.getElementById("phenotype").value="all";
+        document.getElementById("gene").value="all";
+        render();
+    });
+
+render();
+</script>
+</body>
+</html>

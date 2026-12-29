@@ -1,0 +1,25 @@
+{
+  "full_raw_data_reproduction": false,
+  "gene_assessments": 80,
+  "gene_substitution_counts": {
+    "gyrA": 42,
+    "gyrB": 17,
+    "parC": 36,
+    "parE": 5
+  },
+  "legacy_substitutions": 78,
+  "observed_substitutions": 100,
+  "partial_sequences_not_assessed": 12,
+  "pilot_isolates": 20,
+  "qrdr_positive_resistant": 8,
+  "qrdr_positive_susceptible": 0,
+  "reconciled_isolates": 18,
+  "reconciled_summary_sha256": "c9c0bc5f9ed29c7ab903231adbdd8f086fa96932f3e705b3f1c55d62d8d77fb3",
+  "scope": "published_evidence_validation",
+  "st73_evidence": "PASS",
+  "st73_isolates": 4,
+  "status": "PASS",
+  "substitution_positive_isolates": 18,
+  "validated_translations": 68,
+  "verified_source_files": 67
+}

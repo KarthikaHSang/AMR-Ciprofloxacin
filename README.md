@@ -2,6 +2,65 @@
 
 An evidence-led investigation of ciprofloxacin phenotype records and selected genomic features in *E. coli*.
 
+
+## Live interactive applications
+
+| Application | Access |
+|---|---|
+| Interactive Scientific Evidence Explorer | [Launch Portfolio](https://karthikahsang.github.io/AMR-Ciprofloxacin/) |
+| Interactive Analytical Dashboard | [Launch Dashboard](https://karthikahsang.github.io/AMR-Ciprofloxacin/dashboard.html) |
+
+## Technical skills demonstrated
+
+Python, pandas, SQL, SQLite, Biopython, BLAST, MAFFT,
+MLST, AMRFinderPlus, Plotly, HTML, CSS, JavaScript,
+Snakemake, GitHub Actions, automated regression testing,
+comparative genomics and biological data auditing.
+
+## Validated release results
+
+| Metric | Value |
+|---|---:|
+| Original phenotype records | 16,789 |
+| Unique genome IDs | 11,827 |
+| Retained records | 16,302 |
+| Pilot isolates | 20 |
+| Gene assessments | 80 |
+| Validated translations | 68 |
+| Partial sequences not assessed | 12 |
+| Substitution observations | 100 |
+| Reconciled isolate summaries | 18 |
+| Resistant-labelled QRDR-positive isolates | 8/10 |
+| Susceptible-labelled QRDR-positive isolates | 0/10 |
+
+The inherited substitution total of 78 was reconciled
+against 100 variant-level observations. These are
+observations across isolates, not unique substitution types.
+
+## Reproducibility and automated validation
+
+Recommended Python version: 3.11.
+
+    python3 -m venv .venv-workflow
+    source .venv-workflow/bin/activate
+    python -m pip install -r requirements-workflow.txt
+    python -m unittest discover -s tests -v
+    snakemake --cores 1 --forceall
+
+The workflow validates published evidence and reproduces
+the reconciled isolate summary and validation report.
+
+To rebuild the interactive applications:
+
+    python scripts/31_build_dashboard.py --report build/amr_release/validation_report.json --output docs/index.html
+    python scripts/32_build_landscape_dashboard.py --output docs/dashboard.html
+
+GitHub Actions checks source integrity, regression tests,
+repeat workflow execution and deterministic dashboard builds.
+
+Full raw-data reproduction is not established because some
+original datasets and intermediate inputs are not included.
+
 ## Research question
 
 Why do some *E. coli* isolates show ciprofloxacin resistance without the expected quinolone-resistance-determining region (QRDR) substitutions, and how reliably can phenotype records be linked to genomic evidence?
@@ -127,8 +186,25 @@ Consult the original publications and source databases for their data, methods, 
 
 ## Project status
 
-This is a curated research and portfolio release of the phenotype-provenance investigation, four-gene comparative-genomics pilot and focused ST73 case study. A Tableau Public dashboard and an interactive scientific poster/site are planned as later outputs and are not included as completed components of this release.
+The curated release includes the original comparative
+genomics investigation, reconciled evidence summaries,
+Snakemake workflow, automated validation and two
+interactive applications.
 
 ## Licence and reuse
 
 The original code in `scripts/` is licensed under the MIT License (see `LICENSE`). This licence does not apply to source-derived datasets, publication-derived materials, reference sequences or third-party software, which remain subject to their respective owners’ terms and licences. No separate licence is granted for those materials.
+
+
+## Release documentation
+
+- [Validated analytical report](release/validation_report.json)
+- [Reconciled isolate summary](release/reconciled_isolate_summary.csv)
+- [Original documentation](provenance/original/README.md)
+- [Original checksum manifest](provenance/original/SHA256SUMS.txt)
+- [Changelog](CHANGELOG.md)
+- [Academic citation](CITATION.cff)
+- [Plotly licence](docs/PLOTLY-LICENSE.txt)
+
+The active checksum manifest preserves the original
+README checksum using its archived copy.

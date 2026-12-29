@@ -68,6 +68,20 @@ jobs:
       - name: Verify source files remain unchanged
         run: sha256sum -c SHA256SUMS.txt
 
+      - name: Rebuild interactive applications
+        run: |
+          python scripts/31_build_dashboard.py --report build/amr_release/validation_report.json --output build/amr_release/index.html
+          python scripts/32_build_landscape_dashboard.py --output build/amr_release/dashboard.html
+          cmp docs/index.html build/amr_release/index.html
+          cmp docs/dashboard.html build/amr_release/dashboard.html
+
+      - name: Validate release files
+        run: |
+          cmp release/validation_report.json build/amr_release/validation_report.json
+          cmp release/reconciled_isolate_summary.csv build/amr_release/reconciled_isolate_summary.csv
+          test -s docs/plotly-4.1.1.min.js
+          test -s docs/PLOTLY-LICENSE.txt
+
       - name: Upload validation evidence
         uses: actions/upload-artifact@v4
         with:
